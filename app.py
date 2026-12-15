@@ -32,6 +32,50 @@ APP_SUBTITLE = (
 )
 
 
+def inject_dashboard_styles() -> None:
+    """Apply clean, subtle engineering styling and smooth hover transitions."""
+    st.markdown(
+        """
+        <style>
+        .hero-card {
+            padding: 1.15rem 1.35rem;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.04), rgba(59, 130, 246, 0.06));
+            margin-bottom: 1rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .hero-card:hover {
+            transform: translateY(-1px);
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+        .hero-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 0.25rem 0;
+        }
+        .hero-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin: 0;
+        }
+        div[data-testid="stMetric"] {
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        div[data-testid="stMetric"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def init_session_state() -> None:
     """Initialize session state containers for calculation history."""
     if "calculation_history" not in st.session_state:
@@ -499,6 +543,7 @@ def main() -> None:
         page_icon="⚙️",
         layout="wide",
     )
+    inject_dashboard_styles()
     init_session_state()
 
     st.sidebar.title("Navigation")
@@ -515,8 +560,15 @@ def main() -> None:
     st.sidebar.divider()
     st.sidebar.caption("Standard SI Units • Preliminary Design Aid")
 
-    st.title(APP_TITLE)
-    st.caption(APP_SUBTITLE)
+    st.markdown(
+        f"""
+        <div class="hero-card">
+            <p class="hero-title">⚙️ {APP_TITLE}</p>
+            <p class="hero-subtitle">{APP_SUBTITLE}</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
     render_disclaimer()
 
     if page == "Overview":
